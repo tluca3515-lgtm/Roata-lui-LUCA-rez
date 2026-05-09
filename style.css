@@ -1,0 +1,134 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #222 0%, #000 60%);
+    color: #fff;
+}
+
+#editor, #game {
+    max-width: 1000px;
+    margin: 20px auto;
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #000;
+}
+
+textarea, input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px;
+    border-radius: 4px;
+    border: 1px solid #444;
+    background: #222;
+    color: #fff;
+}
+
+button {
+    padding: 10px 18px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    background: #00b7ff;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 10px #00b7ff;
+    background: #00e0ff;
+}
+
+button:disabled {
+    background: #555;
+    color: #999;
+    cursor: default;
+    box-shadow: none;
+    transform: none;
+}
+
+#top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.team-box {
+    background: #222;
+    padding: 10px;
+    border-radius: 8px;
+    width: 30%;
+    text-align: center;
+    box-shadow: 0 0 10px #000;
+}
+
+.center-info {
+    text-align: center;
+}
+
+#board {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#puzzle-display {
+    font-size: 32px;
+    letter-spacing: 6px;
+    margin-bottom: 10px;
+}
+
+#message {
+    min-height: 24px;
+    font-size: 18px;
+    color: #ffd700;
+}
+
+#wheel-container {
+    position: relative;
+    width: 420px;
+    height: 420px;
+    margin: 0 auto 10px auto;
+}
+
+#wheel {
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffffff 0%, #dddddd 20%, #999999 60%, #444444 100%);
+    box-shadow: 0 0 25px #000, inset 0 0 20px #000;
+}
+
+/* Indicator roșu în DREAPTA, pe mijloc (varianta A) */
+#pointer {
+    width: 0;
+    height: 0;
+    border-top: 22px solid transparent;
+    border-bottom: 22px solid transparent;
+    border-left: 34px solid #ff4444; /* vârful spre stânga, spre roată */
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    filter: drop-shadow(0 0 6px #000);
+    animation: pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.08); }
+    100% { transform: translateY(-50%) scale(1); }
+}
+
+#controls {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#letter-section {
+    text-align: center;
+    margin-top: 10px;
+}
